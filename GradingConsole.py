@@ -131,9 +131,16 @@ class GradeCalculator(tk.Tk):
     
     def set_theme(self):
         style = ttk.Style()
-        print("themes: " + str(style.theme_names()))
-        
-        style.theme_use("aqua")
+        themes = style.theme_names()
+        print("themes: " + str(themes))
+        for idx in range(len(themes)):
+            try:
+                style.theme_use(themes[idx])
+                print("\tusing: " + str(themes[idx]))
+                break
+            except:
+                pass
+
         #self.tk.call("source", "winxpblue/winxpblue.tcl")
         #ttk.Style().theme_use("winxpblue")
         #self.tk.call("source", "adapta/adapta.tcl")
